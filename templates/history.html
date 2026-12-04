@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan History - URL Shield</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h2>🛡️ URL Shield</h2>
+    <nav>
+        <a href="/home">Home</a>
+        <a href="/">Welcome</a>
+    </nav>
+</header>
+
+<section id="history">
+    <h1>📋 Scan History</h1>
+    <p>Your previous URL scans</p>
+
+    {% if history %}
+        {% for item in history %}
+            <div class="result-box">
+                <p><strong>URL:</strong> {{ item[0] }}</p>
+                <p><strong>Result:</strong> {{ item[1] }}</p>
+                <p><strong>Scanned At:</strong> {{ item[2] }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No scan history available.</p>
+    {% endif %}
+</section>
+
+<footer>
+    <p>© 2026 URL Shield | Stay Safe Online 🛡️</p>
+</footer>
+
+</body>
+</html>

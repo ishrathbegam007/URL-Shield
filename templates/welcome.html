@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - URL Shield</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #080f1e;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .welcome-box {
+            max-width: 700px;
+            padding: 50px 25px;
+        }
+
+        .logo {
+            font-size: 65px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #38bdf8;
+            font-size: 48px;
+        }
+
+        p {
+            color: #cbd5e1;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .start-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 16px 40px;
+            background: #0284c7;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 17px;
+        }
+
+        .start-btn:hover {
+            background: #0369a1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="welcome-box">
+        <div class="logo">🛡️</div>
+
+        <h1>Welcome to URL Shield</h1>
+
+        <p>
+            Your Online Safety Starts Here.
+            Protect yourself from phishing attacks
+            and suspicious websites.
+        </p>
+
+        <a href="/home" class="start-btn">Get Started →</a>
+    </div>
+
+</body>
+</html>

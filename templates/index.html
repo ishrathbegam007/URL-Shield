@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shield - Security Scanner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h2>🛡️ URL Shield</h2>
+    <nav>
+        <a href="/home">Home</a>
+        <a href="#about">About</a>
+        <a href="/history">History</a>
+        <a href="/">Logout</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Scan URLs. Stop Phishing.</h1>
+    <p>Your online security starts with one scan.</p>
+
+    <div class="scanner">
+        <h2>Website Security Scanner</h2>
+        <p>Enter a website URL to check for suspicious activity.</p>
+
+        <form action="/scan" method="POST">
+            <input type="text" name="url"
+                placeholder="https://example.com" required>
+            <button type="submit" id="scanBtn">🔍 Scan URL</button>
+        </form>
+
+        {% if result %}
+            <div class="result-box">
+                <p><strong>Scanned URL:</strong> {{ url }}</p>
+                {% if result == "Safe" %}
+                    <h3>🟢 Safe Website</h3>
+                {% else %}
+                    <h3>🔴 Suspicious Website</h3>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<section id="about">
+    <h2>About URL Shield</h2>
+    <p>URL Shield helps identify potentially suspicious website URLs and promotes safer browsing.</p>
+</section>
+
+<footer>
+    <p>© 2026 URL Shield | Stay Safe Online 🛡️</p>
+</footer>
+<script>
+const form = document.querySelector(".scanner form");
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const btn = document.getElementById("scanBtn");
+
+    btn.innerHTML = "⏳ Scanning...";
+    btn.disabled = true;
+
+    setTimeout(function() {
+        form.submit();
+    }, 500);
+});
+</script>
+</body>
+</html>

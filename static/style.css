@@ -1,0 +1,226 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080f1e;
+    color: #ffffff;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #101b30;
+    border-bottom: 1px solid #233653;
+}
+
+header h2 {
+    color: #38bdf8;
+    font-size: 26px;
+}
+
+nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+    margin-left: 25px;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+.hero {
+    text-align: center;
+    padding: 90px 20px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+    color: #38bdf8;
+}
+
+.hero p {
+    color: #cbd5e1;
+    margin-bottom: 30px;
+}
+
+.scanner {
+    background: #14233b;
+    border: 1px solid #294363;
+    padding: 40px;
+    max-width: 700px;
+    margin: auto;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+}
+
+input {
+    width: 70%;
+    padding: 16px;
+    border: 1px solid #385575;
+    background: #0b172a;
+    color: white;
+    border-radius: 8px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #38bdf8;
+}
+
+button {
+    padding: 16px 22px;
+    background: #0284c7;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #0369a1;
+}
+
+#result {
+    margin-top: 25px;
+    color: #38bdf8;
+}
+
+.result-box {
+    margin-top: 25px;
+    padding: 22px;
+    border-radius: 12px;
+    background: #1e3552;
+}
+
+.result-box h3 {
+    font-size: 22px;
+    color: white;
+}
+
+#about {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #101b30;
+    color: #94a3b8;
+    border-top: 1px solid #233653;
+}
+
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .scanner {
+        padding: 22px;
+    }
+
+    input {
+        width: 100%;
+        margin-bottom: 12px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+/* Smooth page animation */
+body {
+    animation: pageFade 1s ease-in-out;
+}
+
+@keyframes pageFade {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Heading animation */
+.hero h1 {
+    animation: slideDown 1s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Scanner glow effect */
+.scanner {
+    animation: glow 3s infinite alternate;
+    transition: transform 0.3s ease;
+}
+
+.scanner:hover {
+    transform: translateY(-6px);
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 8px #0284c7;
+    }
+    to {
+        box-shadow: 0 0 25px #38bdf8;
+    }
+}
+
+/* Button animation */
+button, .start-btn {
+    transition: all 0.3s ease;
+}
+
+button:hover, .start-btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 15px #38bdf8;
+}
+
+/* History card animation */
+.result-box {
+    transition: all 0.3s ease;
+    animation: cardAppear 0.7s ease;
+}
+
+.result-box:hover {
+    transform: translateX(6px);
+    box-shadow: 0 0 15px #0284c7;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+#scanBtn:disabled {
+    background: #0369a1;
+    opacity: 0.8;
+    cursor: wait;
+    transform: scale(0.97);
+}
